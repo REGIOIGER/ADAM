@@ -19,8 +19,8 @@ ser.timeout = 1
 # Define the list of commands to send to the CatWAN USB Stick LoRa connected to the serial port
 cmds = ["set_sf-12", "set_rx"]	
 
-# Wait for 2 second and then open the serial port
-time.sleep(2)
+# Wait for 1 second and then open the serial port
+time.sleep(1)
 ser.open()
 
 # Initialize the command index
