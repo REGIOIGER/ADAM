@@ -17,7 +17,7 @@ ser.stopbits = serial.STOPBITS_ONE
 ser.timeout = 1
 
 # Define the list of commands to send to the CatWAN USB Stick LoRa connected to the serial port
-cmds = ["set_sf-12", "set_rx"]	
+cmds = ["set_sf-12", "set_rx"]
 
 # Wait for 1 second and then open the serial port
 time.sleep(1)
@@ -35,8 +35,8 @@ if ser.is_open:
     # Send each character in the command with a small delay between characters
     for i in cmd:
         ser.write(i.encode())
-        time.sleep(0.001)		
-		
+        time.sleep(0.001)
+
     # Increment the command index and send the next command
     e = e + 1
     cmd = cmds[e]
@@ -45,13 +45,13 @@ if ser.is_open:
 
     for i in cmd:
         ser.write(i.encode())
-        time.sleep(0.001)				
+        time.sleep(0.001)
 
 # Enter an infinite loop to read data from the serial port and send it to ThingSpeak
-while True:				
+while True:
     # Wait for 10 seconds
     time.sleep(10)
-		
+
     # If there is data available on the serial port, read it and process it
     if ser.in_waiting > 0:
         # Read the data and decode it as a string
@@ -66,16 +66,16 @@ while True:
             json_str = cad.split("ASCII: '")[1].split("'")[0]
             data = json.loads(json_str)["data"]
             print(data)
-            
+
             # Construct the URL for the ThingSpeak update and send an HTTP GET request to it
             r = url + str(data[0]) + "&field2=" + str(data[1]) + "&field3=" + str(data[2]) + "&field4=" + str(data[3])
             x = requests.get(r)
             print(x.status_code)
-			
+
         # If the string does not contain a JSON object, print a message indicating that it was ignored
         else:
-            print("pass")			
-            
+            print("pass")
+
 # Flush the serial port buffer and wait for 2 seconds before closing the port
 ser.flush()
 time.sleep(2)
